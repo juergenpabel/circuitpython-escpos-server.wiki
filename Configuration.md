@@ -5,7 +5,7 @@ Both the system-configuration (everything that circuitpython manages, including 
 WIFI connectivity can either be configured using the circuitpython built-in settings (in the global table/section of settings.toml)
 ```
 CIRCUITPY_WIFI_SSID="<WIFI-SSID>"
-CIRCUITPY_WIFI_PASSWORD="<WIFI-PSK>"
+CIRCUITPY_WIFI_PASSWORD="<WIFI-PASSWORD>"
 ```
 but these settings also always start the [circuitpython web-workflow](https://docs.circuitpython.org/en/latest/docs/workflows.html#web) (providing a HTML-UI for managing the device).  For connecting to a WIFI without the circuitpython web-workflow, you can configure these settings (in the global table/section of settings.toml)
 ```
