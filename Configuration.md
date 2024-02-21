@@ -9,8 +9,8 @@ CIRCUITPY_WIFI_PASSWORD="<WIFI-PSK>"
 ```
 but these settings also always start the [circuitpython web-workflow](https://docs.circuitpython.org/en/latest/docs/workflows.html#web) (providing a HTML-UI for managing the device).  For connecting to a WIFI without the circuitpython web-workflow, you can configure these settings (in the global table/section of settings.toml)
 ```
-WIFI_SSID="<WIFI-SSID>"
-WIFI_PASSWORD="<WIFI-PSK>"
+WIFI_SSID = "<WIFI-SSID>"
+WIFI_PSK = "<WIFI-PASSWORD>"
 ```
 A technical implementation difference between those two is that the CIRCUITPY_WIFI_... settings will be used by circuitpython to connect to the WIFI even before the application (code.py) starts. The WIFI_... settings are used by the circuitpython-escpos-server application to connect to the WIFI as part of the startup-phase of the application (in code.py).
 
