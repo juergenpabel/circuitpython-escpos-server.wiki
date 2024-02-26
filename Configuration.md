@@ -73,3 +73,15 @@ USB_HOST_PIN_DP = "GP26"   # required for USB printer(s), specific to board; GP2
 USB_HOST_PIN_DM = "GP27"   # required for USB printer(s), specific to board; GP27 is a PicoW specific pin name
 ```
 The python class that implements USB-based printers will instantiate the USB host-port for the first USB-based printer and reuse it for (if any) other USB-based printers.
+
+# LOGGING
+The logging configuration is (primarily) contained in the SYSTEM table/section:
+```
+[SYSTEM]
+LOG_LEVEL = "INFO"
+LOG_SERVER = "192.168.1.1"
+LOG_PRINTER = "black"
+```
+The (default) log-level can be overridden by a setting within any printer or service table/section for that given instance (`LOG_LEVEL="DEBUG"`). A configured (and valid) `LOG_SERVER` item (an IPv4 address) activates sending log messages to a syslog-server on the network via UDP (port 514). A configured (and valid) `LOG_PRINTER` item (a printer name) sends the logs to that printer for printing (probably only useful in case of network outage issues or for some one-of odd debugging scenarios).
+
+Especially relevant during application startup: the logging handler implementations of both `LOG_SERVER` and `LOG_PRINTER` implement a (non-persistant) message-queuing in RAM. So that no log messages should be lost if the WIFI is only temporarily offline (for `LOG_SERVER`).
