@@ -82,6 +82,6 @@ LOG_LEVEL = "INFO"
 LOG_SERVER = "192.168.1.1"
 LOG_PRINTER = "black"
 ```
-The (default) log-level can be overridden by a setting within any printer or service table/section for that given instance (`LOG_LEVEL="DEBUG"`). A configured (and valid) `LOG_SERVER` item (an IPv4 address) activates sending log messages to a syslog-server on the network via UDP (port 514). A configured (and valid) `LOG_PRINTER` item (a printer name) sends the logs to that printer for printing (probably only useful in case of network outage issues or for some one-of odd debugging scenarios).
+This (default) log-level can be overridden by a setting within any printer or service table/section for that given instance (`LOG_LEVEL="DEBUG"`). A configured (and valid) `LOG_SERVER` item (an IPv4 address) activates sending log messages to a syslog-server on the network via UDP (port 514). A configured (and valid) `LOG_PRINTER` item (a printer name) sends the logs to that printer for printing (probably only useful in case of network outage issues or for some one-of odd debugging scenarios).
 
-Especially relevant during application startup: the logging handler implementations of both `LOG_SERVER` and `LOG_PRINTER` implement a (non-persistant) message-queuing in RAM. So that no log messages should be lost if the WIFI is only temporarily offline (for `LOG_SERVER`).
+Especially relevant during application startup: the logging handler implementations of both `LOG_SERVER` and `LOG_PRINTER` implement a (non-persistent) message-queuing in RAM. So that no log messages should be lost if the log target is not ready yet (for `LOG_PRINTER`) or if the WIFI is temporarily offline (for `LOG_SERVER`).
